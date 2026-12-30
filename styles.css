@@ -65,6 +65,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #a4c9ae; outline-
 .crumb-slash { color: #d1d6d0; }
 .topbar-actions { display: flex; align-items: center; gap: 13px; }
 .date-label { margin-right: 8px; color: #87928a; font-size: 10px; }
+.install-button { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid #e5ebe4; border-radius: 7px; background: #fff; color: #476451; font-size: 9px; cursor: pointer; }
+.install-button span { font-size: 13px; }
 .icon-button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #e9ece7; border-radius: 8px; background: #fff; color: #69776c; cursor: pointer; }
 .icon-button svg { width: 15px; height: 15px; }
 .notification-button i { position: absolute; right: 7px; top: 6px; width: 5px; height: 5px; border: 1px solid #fff; border-radius: 50%; background: #d88c74; }
@@ -196,6 +198,16 @@ h1 { margin: 9px 0 5px; font-family: Manrope, sans-serif; font-size: clamp(25px,
 .card-checkout { justify-content: center; border: 1px solid #e5ebe4; background: #fff; color: #466251; }
 .card-checkout:hover { background: #f6f8f5; }
 .billing-note { margin: 11px 0 0; color: #a0a9a1; font-size: 8px; line-height: 1.6; text-align: center; }
+.share-dialog { position: fixed; width: min(360px, calc(100vw - 32px)); max-width: none; padding: 28px 27px 21px; border: 1px solid #e9eee7; border-radius: 15px; background: #fff; color: var(--ink); text-align: center; box-shadow: 0 24px 90px #1c352c38; }
+.share-dialog::backdrop { background: rgba(23, 40, 31, .45); backdrop-filter: blur(3px); }
+.share-dialog h2 { margin: 8px 0 5px; color: #2a4034; font-family: Manrope, sans-serif; font-size: 21px; letter-spacing: -.6px; }
+.share-copy { margin: 0; color: #87938a; font-size: 9px; line-height: 1.6; }
+.qr-code { display: block; width: 164px; height: 164px; margin: 15px auto 5px; image-rendering: pixelated; }
+.qr-download { display: inline-block; margin: 7px 0 13px; color: #426950; font-size: 9px; font-weight: 600; text-decoration: none; }
+.qr-download:hover { text-decoration: underline; }
+.share-url { display: flex; align-items: center; gap: 8px; padding: 7px; border: 1px solid #e8ede7; border-radius: 7px; background: #f9faf8; }
+.share-url > span { min-width: 0; overflow: hidden; flex: 1; color: #77847a; font-size: 8px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.share-url button { flex-shrink: 0; padding: 7px 9px; border: 0; border-radius: 5px; background: #315a46; color: #fff; font-size: 8px; cursor: pointer; }
 
 @media (min-width: 1500px) {
   .page-wrap { padding-top: 42px; }
@@ -235,6 +247,7 @@ h1 { margin: 9px 0 5px; font-family: Manrope, sans-serif; font-size: clamp(25px,
   .topbar { height: 56px; }
   .date-label { display: none; }
   .topbar-actions { gap: 8px; }
+  .install-button { padding: 0 7px; font-size: 8px; }
   .welcome-row { align-items: flex-start; gap: 9px; }
   .welcome-copy { max-width: 260px; line-height: 1.6; }
   .week-button { flex-shrink: 0; padding: 0 8px; }

@@ -18,9 +18,11 @@ python3 -m http.server 4173
 
 The current app is a static prototype: it does not process payments, verify subscriptions, unlock Plus features, or send emails. Do not accept real payments until a server-side billing integration can verify purchases and grant access.
 
-For a Kenya launch, configure a billing provider that supports the payment methods you want to offer (M-Pesa and cards) and KES pricing. Add verified provider checkout URLs in `PAYMENT_LINKS` in `app.js` only after subscription verification and a post-payment experience are implemented. The public site must not contain a personal M-Pesa number or secret API keys.
+For a worldwide launch, use a billing provider that supports international cards, plus a Kenya merchant M-Pesa account for local mobile payments. The current card price is an approximate USD equivalent; configure local currencies and tax rules with your provider. Add verified hosted checkout URLs in `PAYMENT_LINKS` in `app.js` only after subscription verification and a post-payment experience are implemented. The public site must not contain a personal M-Pesa number or secret API keys.
 
 Email notifications also need a server-side email provider and an opt-in email collection flow. No email address is currently collected or sent.
+
+The site is a Progressive Web App (PWA). On supported browsers, use **Install app**; otherwise, choose **Add to Home screen** from the browser menu. `daywell-qr.svg` links to the GitHub Pages URL. Run `python3 scripts/generate_qr.py` to recreate it if the site URL changes.
 
 ## GitHub Pages
 

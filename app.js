@@ -1,6 +1,7 @@
 const STORAGE_KEY = "daywell-state-v1";
 const PAYMENT_LINKS = { mpesa: "", card: "" };
 const FREE_FOCUS_SECONDS = 5 * 60;
+const SITE_URL = new URL("./", window.location.href).href;
 const initialState = {
   tasks: [
     { id: 1, title: "Plan the week ahead", tag: "Personal", completed: true },
@@ -35,6 +36,7 @@ let state = loadState();
 let timerSeconds = FREE_FOCUS_SECONDS;
 let timerInterval = null;
 let toastTimeout = null;
+let deferredInstallPrompt = null;
 const taskList = document.querySelector("#task-list");
 
 function saveState() {
@@ -252,6 +254,36 @@ document.querySelectorAll("[data-payment]").forEach(button => {
     }
     showToast(`Add your ${provider === "mpesa" ? "M-Pesa" : "card"} payment link in app.js before launch.`);
   });
+});
+
+const shareDialog = document.querySelector("#share-dialog");
+document.querySelector("#share-url").textContent = SITE_URL;
+document.querySelector("#share-button").addEventListener("click", () => shareDialog.showModal());
+document.querySelector("#share-close").addEventListener("click", () => shareDialog.close());
+shareDialog.addEventListener("click", event => {
+  if (event.target === shareDialog) shareDialog.close();
+});
+document.querySelector("#copy-link").addEventListener("click", () => {
+  navigator.clipboard.writeText(SITE_URL).then(
+    () => showToast("Website link copied."),
+    error => {
+      console.error("Could not copy the Daywell link.", error);
+      showToast("Copy isn’t available here. Select the link to copy it.");
+    }
+  );
+});
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+document.querySelector("#install-button").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showToast("Open your browser menu and choose “Add to Home screen” to install.");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
 });
 
 formatDate();

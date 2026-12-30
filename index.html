@@ -7,6 +7,8 @@
     <meta name="description" content="A calmer way to plan your day, build good habits, and make time for yourself." />
     <title>daywell — make today yours</title>
     <link rel="icon" href="data:," />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -62,6 +64,8 @@
           <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Today</strong></div>
           <div class="topbar-actions">
             <span class="date-label" id="today-date"></span>
+            <button class="install-button" id="install-button" type="button"><span>↓</span> Install app</button>
+            <button class="icon-button share-button" id="share-button" aria-label="Share Daywell" title="Share Daywell"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.1"/></svg></button>
             <button class="icon-button search-button" aria-label="Search" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
             <button class="icon-button notification-button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><i></i></button>
           </div>
@@ -190,19 +194,36 @@
       <span class="pricing-kicker">A LITTLE MORE DAYWELL</span>
       <h2 id="pricing-title">Make room for more.</h2>
       <p class="pricing-intro">A planned membership for people who want longer focus sessions and a little more room to build good routines.</p>
-      <div class="price-line"><strong>KSh 499</strong><span>/ month<br /><small>renew monthly</small></span></div>
+      <div class="price-line"><strong>KSh 499</strong><span>/ month<br /><small>about $4 USD · renew monthly</small></span></div>
       <ul class="pricing-features">
         <li><span>✓</span> 25-minute focus sessions</li>
-        <li><span>✓</span> Weekly reflections</li>
+        <li><span>✓</span> Weekly reflections at launch</li>
         <li><span>✓</span> All your daily tools, together</li>
       </ul>
       <div class="checkout-options">
-        <button class="checkout-button mpesa-checkout" data-payment="mpesa" id="mpesa-checkout">Pay with M-Pesa <span>→</span></button>
-        <button class="checkout-button card-checkout" data-payment="card" id="card-checkout">Pay by card <span>→</span></button>
+        <button class="checkout-button mpesa-checkout" data-payment="mpesa" id="mpesa-checkout">M-Pesa · Kenya <span>→</span></button>
+        <button class="checkout-button card-checkout" data-payment="card" id="card-checkout">Card · international <span>→</span></button>
       </div>
-      <p class="billing-note" id="billing-note">Kenya · KES. Preview only—secure payments and membership activation must be set up before launch.</p>
+      <p class="billing-note" id="billing-note">KES 499/month in Kenya · about $4 USD elsewhere. Preview only—secure payments and membership activation must be set up before launch.</p>
+    </dialog>
+    <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title">
+      <button class="dialog-close" id="share-close" aria-label="Close share dialog">×</button>
+      <span class="pricing-kicker">SHARE YOUR DAILY SPACE</span>
+      <h2 id="share-title">Bring Daywell along.</h2>
+      <p class="share-copy">Scan to open Daywell on your phone, or copy the website link.</p>
+      <img class="qr-code" src="daywell-qr.svg" alt="QR code for the Daywell website" />
+      <a class="qr-download" href="daywell-qr.svg" download="daywell-qr.svg">Download QR code</a>
+      <div class="share-url"><span id="share-url"></span><button id="copy-link" type="button">Copy link</button></div>
+      <p class="billing-note">Install Daywell from your browser to add it to your home screen.</p>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=6"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => {
+          console.error("Could not register the offline app.", error);
+        }));
+      }
+    </script>
   </body>
 </html>
